@@ -11,6 +11,9 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KHS6ZSFF"></script>
 <!-- Fim do Google Tag Manager -->
+<!-- Google Analytics 4 (tag do Google GTM-WZNZ38WW, propriedade "Site Corpus Vita") -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WZNZ38WW"></script>
+<!-- Fim do Google Analytics -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corpus Vita | Terapia Ortopédica Manual em Sorocaba</title>
 <meta name="description" content="Dor no pescoço, ombro, lombar ou glúteo? A Corpus Vita trata a causa da dor, não só o sintoma. Terapia ortopédica manual com Adriano Luz no Central Parque, Sorocaba. Nota 5,0 no Google.">
@@ -606,11 +609,11 @@ h2 .blue,.statement blockquote .blue{background:linear-gradient(var(--blue),var(
     a.target = "_blank"; a.rel = "noopener";
     // Envia o evento "whatsapp_click" ao Tag Manager, usado como conversão no Google Ads
     a.addEventListener("click", () => {
-      window.dataLayer.push({
-        event: "whatsapp_click",
-        botao: (a.innerText || a.getAttribute("aria-label") || "").trim(),
-        secao: a.closest("section, header, footer")?.id || a.closest("section, header, footer")?.className || "flutuante"
-      });
+      const botao = (a.innerText || a.getAttribute("aria-label") || "").trim();
+      const secao = a.closest("section, header, footer")?.id || a.closest("section, header, footer")?.className || "flutuante";
+      window.dataLayer.push({ event: "whatsapp_click", botao, secao });
+      // Também envia ao Google Analytics 4 como evento (pode ser marcado como "evento principal")
+      gtag("event", "whatsapp_click", { botao, secao });
     });
   });
   document.getElementById("ano").textContent = new Date().getFullYear();
